@@ -1,3 +1,5 @@
+
+<!doctype html>
 <html lang="en" data-bs-theme="auto">
   <head>
     <meta charset="utf-8" />
@@ -5,16 +7,15 @@
     <meta name="description" content="" />
     <meta
       name="author"
-      content="website matana"
+      content="Mark Otto, Jacob Thornton, and Bootstrap contributors"
     />
     <meta name="generator" content="Astro v5.13.2" />
     <title>Dashboard Website Informatika</title>
-
-    <script src="{{asset ('assets_bottsrap_dasboard/js/color-modes.js')}}"></script>
-    <link href="{{asset ('assets_bottsrap_dasboard/dist/css/bootstrap.min.css')}}" rel="stylesheet" />
+    <script src="{{asset('assets_bootstrap/js/color-modes.js')}}"></script>
+    <link href="{{asset('assets_bootstrap/dist/css/bootstrap.min.css')}}" rel="stylesheet" />
     <meta name="theme-color" content="#712cf9" />
-    <link href="{{asset('assets_bottsrap_dasboard/dashboard.css')}}" rel="stylesheet" />
-    <link href="{{asset('assets_bottsrap_dasboard/style.css')}}" rel="stylesheet" />
+    <link href="{{asset('assets_bootstrap/dashboard.css')}}" rel="stylesheet" />
+    <link href="{{asset('assets_bootstrap/style.css')}}" rel="stylesheet" />
     
   </head>
   <body>
@@ -201,25 +202,27 @@
         ></path>
       </symbol>
     </svg>
-    <!-- start header -->
-    @include('layout.layout_admin.header')
-    <!-- end header -->
+        <!-- HEADER -->
+        @include('layout.layout_admin.header')
+        <!-- END HEADER -->
 
-    <div class="container-fluid">
-      <div class="row">
-        <!-- start sidebar -->
+        <!-- BODY -->
+        <div class="container-fluid">
+        <div class="row">
+        <!-- END BODY -->
+
+        <!-- SIDEBAR -->
         @include('layout.layout_admin.sidebar')
-        <!-- end sidebar -->
-         
+        <!-- END SIDEBAR -->
+
         <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
-          <!--start content-->
-          @yield('content')
-          <!-- end content-->
-        </main>
+        @yield('admin_content')
+        <!-- CONTENT -->
+        </main> 
       </div>
     </div>
     <script
-      src="{{asset('assets_bottsrap_dasboard/dist/js/bootstrap.bundle.min.js')}}"
+      src="{{asset('assets_bootstrap/dist/js/bootstrap.bundle.min.js')}}"
       class="astro-vvvwv3sm"
     ></script>
     <script
@@ -228,6 +231,6 @@
       crossorigin="anonymous"
       class="astro-vvvwv3sm"
     ></script>
-    <script src="{{asset('assets_bottsrap_dasboard/dashboard.js')}}" class="astro-vvvwv3sm"></script>
+    <script src="{{asset('assets_bootstrap/dashboard.js')}}" class="astro-vvvwv3sm"></script>
   </body>
 </html>

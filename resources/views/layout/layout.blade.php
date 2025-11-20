@@ -12,15 +12,18 @@
 
 <body>
   <div id="main">
-    @include('Layout.header')
+    <!-- header -->
+    @include('layout.header')
+    @yield('header')
     <div id="site_content">
-      @include('Layout.sidebar')
+      <!--sidebar-->
+        @include('layout.sidebar')
       <div id="content">
-       @yield('content')
+        <!-- insert the page content here -->
+        @yield('content')
       </div>
     </div>
-    <div id="content_footer"></div>
-@include('Layout.footer')
-  </div>
+<!-- footer -->
+@include('layout.footer')
 </body>
 </html>

@@ -37,6 +37,7 @@ Route::get('/admin', function () {
     return view('admin.beranda.index');
 });
 
+//pegawai
 Route::get('/pegawai', [PegawaiController::class, 'index']);
 Route::get('/pegawai/tambah', [PegawaiController::class, 'tambah']);
 Route::post('/pegawai/store', [PegawaiController::class, 'store']);
@@ -45,6 +46,19 @@ Route::post('/pegawai/update/{id}', [PegawaiController::class, 'update']);
 Route::get('/pegawai/hapus/{id}', [PegawaiController::class, 'hapus']);
 Route::post('/pegawai/cari/{id}', [PegawaiController::class, 'pencarian']);
 Route::post('/pegawai/cari/', [PegawaiController::class, 'pencarian']);
+
+//mahasiswa
+
+
+//mahasiswa
+Route::get('/mahasiswa', [MahasiswaController::class, 'index']);
+Route::get('/mahasiswa/tambah', [MahasiswaController::class, 'tambah']);
+Route::post('/mahasiswa/store', [MahasiswaController::class, 'store']);
+Route::get('/mahasiswa/edit/{nim}', [MahasiswaController::class, 'edit']);
+Route::post('/mahasiswa/update/{nim}', [MahasiswaController::class, 'update']);
+Route::get('/mahasiswa/hapus/{nim}', [MahasiswaController::class, 'hapus']);
+Route::post('/mahasiswa/cari', [MahasiswaController::class, 'cari']);
+
 
 //user
 Route::get('/daftar', [AuthController::class, 'registationform']);

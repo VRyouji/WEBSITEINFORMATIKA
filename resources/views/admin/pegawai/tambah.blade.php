@@ -16,13 +16,13 @@
   <div class="row mb-3">
     <label for="Nama" class="col-sm-2 col-form-label">Nama</label>
     <div class="col-sm-10">
-      <input type="text" class="form-control" id="Nama" name="Nama" placeholder="Richard">
+      <input type="text" class="form-control" id="Nama" name="Nama" placeholder="Anonymous">
     </div>
   </div>
     <div class="row mb-3">
     <label for="Jabatan" class="col-sm-2 col-form-label">Jabatan</label>
     <div class="col-sm-10">
-      <input type="text" class="form-control" id="Jabatan" name="Jabatan" placeholder="Web Developer">
+      <input type="text" class="form-control" id="Jabatan" name="Jabatan" placeholder="Fill">
     </div>
           </div>
     <div class="row mb-3">

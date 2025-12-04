@@ -3,52 +3,75 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\File;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 
 class FileController extends Controller
 {
-    //index
     public function index()
     {
-        $files = File::all();
-        return view('admin.file.index', compact('files'));
+        $files = DB::table('files')->get();
+        return view('admin.upload.index', compact('files'));
     }
 
-    //storage
     public function store(Request $request)
     {
-        //validasi
         $request->validate([
-            'file' => 'required|file|max:2048', //maksimal 2MB
+            'file' => 'required|mimes:pdf,jpg,png,jpeg,doc,docx|max:2048'
         ]);
 
-        //simpan file ke storage/app/public/uploads
-        $path = $request->file('file')->store('uploads', 'public');
+        $file = $request->file('file');
+        $namaFile = $file->getClientOriginalName();
+        $path = $file->storeAs('upload', $namaFile, 'public');
 
-        //simpan ke database
-        $file = new File();
-        $file->name = $request->file('file')->getClientOriginalName();
-        $file->path =$path;
-        $file->save();
+        DB::table('files')->insert([
+            'name' => $namaFile,
+            'path' => $path
+        ]);
 
-        return back()->with('success', 'File berhasil diunggah.');
+        return redirect('/uploadfile')->with('success', 'File berhasil di-upload!');
     }
 
-    //hapus file
-    public function destroy($id)
+    public function edit($id)
     {
-        //dapatkan file dari db berdasarkan id
-        //dan ambil pathnya 
-        $file = File::findOrFail($id);
-        //hapus file dari storage
-        if (Storage::disk('public')->exists($file->path)) {
-            Storage::disk('public')->delete($file->path);
-        }
-        //hapus data dari db
-        $file->delete();
-        //kembali ke halaman sebelumnya dengan pesan sukses
-        return back()->with('success', 'File berhasil dihapus.');
+        $file = DB::table('files')->where('id', $id)->first();
+        return view('admin.upload.edit', compact('file'));
     }
 
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'file' => 'nullable|mimes:pdf,jpg,png,jpeg,doc,docx|max:2048'
+        ]);
+
+        $oldFile = DB::table('files')->where('id', $id)->first();
+
+        // Jika ada file baru
+        if ($request->hasFile('file')) {
+            Storage::disk('public')->delete($oldFile->path);
+
+            $file = $request->file('file');
+            $namaFile = $file->getClientOriginalName();
+            $path = $file->storeAs('upload', $namaFile, 'public');
+
+            DB::table('files')->where('id', $id)->update([
+                'name' => $namaFile,
+                'path' => $path,
+                'updated_at' => now()
+            ]);
+        }
+
+        return redirect('/uploadfile')->with('success', 'File berhasil diperbarui!');
+    }
+
+    public function hapus($id)
+    {
+        $file = DB::table('files')->where('id', $id)->first();
+
+        Storage::disk('public')->delete($file->path);
+
+        DB::table('files')->where('id', $id)->delete();
+
+        return redirect('/uploadfile')->with('success', 'File berhasil dihapus!');
+    }
 }

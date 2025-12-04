@@ -6,6 +6,8 @@ use App\Http\Controllers\PegawaiController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\FileController;
+use App\Http\Controllers\ProductController; 
+use App\Http\Controllers\ActivitiesController;
 
 Route::get('/beranda', function () {
     return view('beranda.beranda');
@@ -71,3 +73,9 @@ Route::get('/logout', [AuthController::class, 'logout']);
 Route::get('/upload', [FileController::class, 'index']);
 Route::post('/upload', [FileController::class, 'store']);
 Route::delete('/upload/{id}', [FileController::class, 'destroy'])->name('upload.destroy');
+
+// produk
+Route::resource('products', ProductController::class);
+
+// activities
+Route::resource('activities', ActivitiesController::class);

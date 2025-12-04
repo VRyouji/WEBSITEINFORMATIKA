@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name'); //nama file asli
             $table->string('path'); //path file
             $table->timestamps(); // untuk waktu dan time
-        });
+        }); 
     }
 
     /**
